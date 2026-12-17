@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta360 | Conecta tu trabajo, sigue tu ruta</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografía Inter + Plus Jakarta Sans para darle un carácter propio, limpio y amable -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepNavy: '#091A30',
+                        midNavy: '#112948',
+                        softNavy: '#1A3A63',
+                        turq: '#06B6D4',
+                        aqua: '#14B8A6',
+                        mist: '#F3FAFC',
+                        iceCard: '#E9F6FA'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    },
+                    borderRadius: {
+                        'soft-md': '20px',
+                        'soft-lg': '24px',
+                        'soft-xl': '28px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #FFFFFF;
+            color: #091A30;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        /* Patrón suave de puntos para dar textura artesanal sin saturar */
+        .dot-pattern {
+            background-image: radial-gradient(rgba(6, 182, 212, 0.16) 1.25px, transparent 1.25px);
+            background-size: 20px 20px;
+        }
+        /* Animación de trazado de ruta en simulación GPS */
+        .sim-path {
+            stroke-dasharray: 9 7;
+            animation: pathFlow 1.5s linear infinite;
+        }
+        @keyframes pathFlow {
+            0% { stroke-dashoffset: 32; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .soft-ping {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: softPing 2.2s ease-out infinite;
+        }
+        @keyframes softPing {
+            0% { transform: scale(0.85); opacity: 0.75; }
+            100% { transform: scale(2.1); opacity: 0; }
+        }
+        .pop-in {
+            animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-white text-deepNavy antialiased selection:bg-turq selection:text-white">
+
+    <!-- ENCABEZADO DE NAVEGACIÓN -->
+    <header class="sticky top-0 z-50 bg-deepNavy/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-20 flex items-center justify-between gap-4">
+                <!-- Logotipo SVG propio de Ruta360 (redondeado y amable) -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <svg class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Ruta360">
+                        <rect width="48" height="48" rx="16" fill="url(#r360Grad)"/>
+                        <!-- Aro circular amable + pin con esquinas suaves -->
+                        <path d="M12.5 28.5C14.3 33.4 18.8 36.5 24 36.5C29.2 36.5 33.7 33.4 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M24 11.5C18.75 11.5 14.5 15.65 14.5 20.8C14.5 27.1 24 34 24 34C24 34 33.5 27.1 33.5 20.8C33.5 15.65 29.25 11.5 24 11.5Z" fill="#FFFFFF"/>
+                        <circle cx="24" cy="20.5" r="3.6" fill="#091A30"/>
+                        <circle cx="35.5" cy="14.5" r="3" fill="#14B8A6" stroke="#091A30" stroke-width="1.5"/>
+                        <defs>
+                            <linearGradient id="r360Grad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#06B6D4"/>
+                                <stop offset="1" stop-color="#14B8A6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="leading-tight">
+                        <span class="font-display text-xl font-extrabold tracking-tight text-white">Ruta<span class="text-turq">360</span></span>
+                        <span class="block text-[11px] text-slate-300 font-medium">Estudio de Apps Móviles</span>
+                    </div>
+                </a>
+
+                <!-- Navegación de escritorio -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+                    <a href="#empresa" class="hover:text-turq transition-colors">La empresa</a>
+                    <a href="#arquitectura" class="hover:text-turq transition-colors">Cómo funciona</a>
+                    <a href="#pantallas" class="hover:text-turq transition-colors">9 pantallas</a>
+                    <a href="#pruebas" class="hover:text-turq transition-colors">Pruebas</a>
+                    <a href="#cotizacion" class="hover:text-turq transition-colors">Cotización</a>
+                    <a href="#contacto" class="px-5 py-2.5 rounded-[20px] bg-gradient-to-r from-turq to-aqua text-white font-semibold shadow-md shadow-turq/20 hover:opacity-95 transition-opacity">
+                        Hablemos
+                    </a>
+                </nav>
+
+                <!-- Botón menú móvil -->
+                <button id="menu-toggle" class="md:hidden p-2.5 rounded-[20px] bg-white/10 text-white hover:bg-white/15 focus:outline-none" aria-label="Menú">
+                    <svg id="ico-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <svg id="ico-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú móvil -->
+        <div id="mobile-nav" class="hidden md:hidden bg-midNavy border-t border-white/10 px-4 py-4 space-y-2">
+            <a href="#empresa" class="mob-link block px-4 py-2.5 rounded-[20px] text-slate-100 hover:bg-white/10">La empresa</a>
+            <a href="#arquitectura" class="mob-link block px-4 py-2.5 rounded-[20px] text-slate-100 hover:bg-white/10">Cómo funciona</a>
+            <a href="#pantallas" class="mob-link block px-4 py-2.5 rounded-[20px] text-slate-100 hover:bg-white/10">9 pantallas</a>
+            <a href="#pruebas" class="mob-link block px-4 py-2.5 rounded-[20px] text-slate-100 hover:bg-white/10">Pruebas</a>
+            <a href="#cotizacion" class="mob-link block px-4 py-2.5 rounded-[20px] text-slate-100 hover:bg-white/10">Cotización</a>
+            <a href="#contacto" class="mob-link block px-4 py-3 text-center rounded-[20px] bg-gradient-to-r from-turq to-aqua text-white font-semibold">Hablemos</a>
+        </div>
+    </header>
+
+    <!-- PORTADA / HERO -->
+    <section id="inicio" class="relative bg-deepNavy text-white pt-14 pb-20 lg:pt-20 lg:pb-24 overflow-hidden">
+        <!-- Detalles decorativos suaves -->
+        <div class="absolute -top-24 right-0 w-80 h-80 rounded-full bg-turq/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-20 w-72 h-72 rounded-full bg-aqua/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Columna izquierda -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-turq mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-aqua"></span>
+                        App nativa en Android Studio · Base local y simulación GPS
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] mb-4">
+                        Tu operación diaria ordenada, sin complicaciones ni rentas de nube.
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-semibold text-aqua mb-5">
+                        “Ruta360: conecta tu trabajo, sigue tu ruta.”
+                    </p>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+                        Somos una empresa dedicada a crear aplicaciones móviles prácticas para <strong class="text-white">microempresas, pequeñas, medianas y grandes empresas</strong>. Desarrollamos <strong class="text-white">Ruta360</strong> en Android Studio con una <strong class="text-white">base de datos local</strong> y una <strong class="text-white">simulación de mapa y rutas GPS</strong>: una decisión honesta y directa para entregar una herramienta rápida, funcional y sin costos mensuales por servidores o APIs externas.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#pantallas" class="px-6 py-3.5 rounded-[22px] bg-gradient-to-r from-turq to-aqua text-white font-bold text-sm sm:text-base shadow-lg shadow-turq/20 hover:opacity-95 transition-opacity">
+                            Explorar las 9 pantallas
+                        </a>
+                        <a href="#contacto" class="px-6 py-3.5 rounded-[22px] bg-white/10 border border-white/20 text-white font-semibold text-sm sm:text-base hover:bg-white/15 transition-colors">
+                            Solicitar información
+                        </a>
+                    </div>
+
+                    <!-- Notas de confianza claras -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-10">
+                        <div class="rounded-[20px] bg-white/5 border border-white/10 p-4">
+                            <p class="text-xs text-turq font-bold uppercase tracking-wide">Enfoque real</p>
+                            <p class="text-sm font-semibold text-white mt-0.5">Android Studio nativo</p>
+                        </div>
+                        <div class="rounded-[20px] bg-white/5 border border-white/10 p-4">
+                            <p class="text-xs text-aqua font-bold uppercase tracking-wide">Datos en equipo</p>
+                            <p class="text-sm font-semibold text-white mt-0.5">Base de datos local</p>
+                        </div>
+                        <div class="rounded-[20px] bg-white/5 border border-white/10 p-4">
+                            <p class="text-xs text-turq font-bold uppercase tracking-wide">Recorridos</p>
+                            <p class="text-sm font-semibold text-white mt-0.5">Simulación de mapa GPS</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Tarjeta visual tipo teléfono con simulación amable -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-[330px] rounded-[28px] bg-midNavy border border-white/15 p-4 shadow-2xl">
+                        <div class="flex items-center justify-between px-2 pb-3 text-xs text-slate-300">
+                            <span class="font-semibold text-white">Ruta360 · Vista rápida</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-aqua/20 text-aqua font-semibold text-[11px]">Base local</span>
+                        </div>
+
+                        <div class="rounded-[22px] bg-white text-deepNavy p-4 space-y-3.5">
+                            <!-- Simulación de ruta SVG amable -->
+                            <div class="relative rounded-[20px] bg-iceCard border border-turq/20 h-44 overflow-hidden">
+                                <svg viewBox="0 0 280 165" class="w-full h-full">
+                                    <!-- Calles suaves -->
+                                    <path d="M0 42 H280 M0 95 H280 M0 135 H280 M55 0 V165 M140 0 V165 M220 0 V165" stroke="#D4EEF6" stroke-width="6" stroke-linecap="round" fill="none"/>
+                                    <!-- Trayecto -->
+                                    <path d="M55 135 L140 135 L140 95 L220 95 L220 42" stroke="#06B6D4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" class="sim-path"/>
+                                    <!-- Inicio -->
+                                    <circle cx="55" cy="135" r="6.5" fill="#091A30"/>
+                                    <!-- Posición simulada -->
+                                    <circle cx="140" cy="95" r="11" fill="#14B8A6" class="soft-ping"/>
+                                    <circle cx="140" cy="95" r="5.5" fill="#14B8A6" stroke="#FFFFFF" stroke-width="2"/>
+                                    <!-- Destino -->
+                                    <circle cx="220" cy="42" r="7.5" fill="#091A30" stroke="#06B6D4" stroke-width="2.5"/>
+                                </svg>
+                                <div class="absolute bottom-2.5 left-2.5 right-2.5 rounded-[16px] bg-white/95 px-3 py-2 flex items-center justify-between shadow-sm">
+                                    <div>
+                                        <p class="text-[11px] font-bold text-deepNavy">Simulación de ruta activa</p>
+                                        <p class="text-[10px] text-slate-500">Parada 2 de 5 · Llegada aprox. 11 min</p>
+                                    </div>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-aqua"></span>
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta de tarea y evidencia -->
+                            <div class="rounded-[20px] bg-mist p-3.5 border border-slate-200/80">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[11px] font-bold text-turq">TAREA ASIGNADA</span>
+                                    <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-aqua/15 text-aqua">En proceso</span>
+                                </div>
+                                <p class="text-sm font-bold text-deepNavy">Entrega a Cliente #018</p>
+                                <p class="text-xs text-slate-600 mt-0.5">Lista para registrar foto y observación local.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. LA EMPRESA Y TAMAÑOS DE CLIENTES -->
+    <section id="empresa" class="py-20 bg-white dot-pattern">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-iceCard text-deepNavy font-bold text-xs uppercase tracking-wider mb-3">
+                    Quiénes somos
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-deepNavy mb-4">
+                    Una empresa hecha para acompañar a negocios reales
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                    Nos dedicamos al diseño y desarrollo de aplicaciones móviles pensadas para resolver el día a día operativo: asignar tareas, llevar el control de entregas, guardar evidencias y mantener orden entre oficina, almacén y reparto. Trabajamos sin rodeos técnicos ni promesas infladas: entregamos una app funcional que se adapta a lo que tu negocio necesita hoy.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Microempresas -->
+                <div class="rounded-[24px] bg-white border border-slate-200 p-6 shadow-sm hover:border-turq/60 transition-colors">
+                    <div class="w-11 h-11 rounded-[18px] bg-iceCard text-deepNavy font-display font-extrabold flex items-center justify-center mb-4">
+                        M
+                    </div>
+                    <h3 class="text-xl font-bold text-deepNavy mb-2">Microempresas</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Ideal si estás dejando las libretas o mensajes sueltos para llevar un control claro de pedidos, contactos y entregas diarias sin pagar suscripciones mensuales de servidores.
+                    </p>
+                </div>
+
+                <!-- PyMEs -->
+                <div class="rounded-[24px] bg-deepNavy text-white p-6 shadow-lg">
+                    <div class="w-11 h-11 rounded-[18px] bg-turq/20 text-turq font-display font-extrabold flex items-center justify-center mb-4">
+                        P
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Pequeñas y medianas empresas</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Ayuda a coordinar supervisores, almacenistas y repartidores con estados de tarea, comprobantes fotográficos y reportes básicos de cumplimiento.
+                    </p>
+                </div>
+
+                <!-- Grandes empresas -->
+                <div class="rounded-[24px] bg-white border border-slate-200 p-6 shadow-sm hover:border-aqua/60 transition-colors">
+                    <div class="w-11 h-11 rounded-[18px] bg-aqua/15 text-aqua font-display font-extrabold flex items-center justify-center mb-4">
+                        G
+                    </div>
+                    <h3 class="text-xl font-bold text-deepNavy mb-2">Grandes empresas</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Útil para áreas operativas o rutas específicas que requieren herramientas Android directas, estables y con base local, con posibilidad de crecer por etapas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. CÓMO FUNCIONA (ANDROID STUDIO, BASE LOCAL Y SIMULACIÓN GPS) -->
+    <section id="arquitectura" class="py-20 bg-mist border-y border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white text-turq font-bold text-xs uppercase tracking-wider mb-3 border border-turq/20">
+                        Arquitectura práctica y honesta
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-deepNavy mb-4">
+                        Por qué usamos base local y simulación GPS
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed mb-5">
+                        En lugar de complicar el proyecto con servidores en la nube o mapas externos de pago que generan gastos fijos y dependen del internet, construimos <strong>Ruta360</strong> en <strong>Android Studio</strong> con un enfoque directo, funcional y adaptado a nuestras capacidades y al presupuesto del cliente.
+                    </p>
+                    <div class="rounded-[22px] bg-white border border-slate-200 p-5 text-sm text-slate-700 leading-relaxed">
+                        <p class="font-bold text-deepNavy mb-1">Ventaja real para tu operación:</p>
+                        <p>Todo funciona de forma local y rápida en el teléfono Android, sin cuotas mensuales por almacenamiento externo ni cobros por consultas de mapas.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="rounded-[24px] bg-white border border-slate-200 p-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-turq mb-1">Entorno de desarrollo</p>
+                        <h3 class="text-lg font-bold text-deepNavy mb-2">Android Studio</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Desarrollamos de forma nativa para Android, cuidando formularios, listas, navegación entre pantallas y estabilidad en el dispositivo.
+                        </p>
+                    </div>
+
+                    <div class="rounded-[24px] bg-white border border-slate-200 p-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-aqua mb-1">Persistencia de datos</p>
+                        <h3 class="text-lg font-bold text-deepNavy mb-2">Base de datos local</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Usuarios, tareas, contactos, evidencias y reportes se guardan directamente en el equipo, permitiendo trabajar sin depender de conexión constante.
+                        </p>
+                    </div>
+
+                    <div class="rounded-[24px] bg-white border border-slate-200 p-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-turq mb-1">Recorridos y paradas</p>
+                        <h3 class="text-lg font-bold text-deepNavy mb-2">Simulación de mapa y rutas GPS</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Representa visualmente el recorrido, los puntos de entrega, el destino y el tiempo estimado sin requerir claves de pago ni servicios de mapas externos.
+                        </p>
+                    </div>
+
+                    <div class="rounded-[24px] bg-white border border-slate-200 p-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-aqua mb-1">Identidad y orden</p>
+                        <h3 class="text-lg font-bold text-deepNavy mb-2">Diseño claro y amable</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Paleta en azul oscuro, turquesa y blanco con botones visibles y flujos sencillos para que cualquier integrante del equipo entienda la app rápido.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. LAS 9 PANTALLAS DE RUTA360 -->
+    <section id="pantallas" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-iceCard text-deepNavy font-bold text-xs uppercase tracking-wider mb-3">
+                        Recorrido de producto
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-deepNavy">
+                        Las 9 pantallas de Ruta360
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base max-w-md">
+                    Elige cualquiera de las 9 pantallas para revisar su función y ver una vista ilustrativa en la app.
+                </p>
+            </div>
+
+            <!-- Pestañas / botones de las 9 pantallas -->
+            <div id="screen-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5 mb-8">
+                <!-- Generado con JS -->
+            </div>
+
+            <!-- Panel interactivo de la pantalla elegida -->
+            <div class="rounded-[28px] bg-deepNavy text-white p-6 sm:p-10 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Simulador de pantalla Android -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-[290px] rounded-[28px] bg-midNavy border-2 border-white/15 p-3.5 shadow-2xl">
+                            <div class="flex items-center justify-between px-2 pb-2 text-[10px] text-slate-300">
+                                <span>Ruta360</span>
+                                <span id="preview-tag" class="text-turq font-semibold">Pantalla 1/9</span>
+                            </div>
+                            <div id="phone-stage" class="rounded-[22px] bg-white text-deepNavy min-h-[360px] overflow-hidden flex flex-col pop-in">
+                                <!-- Renderizado dinámico -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información de la pantalla -->
+                    <div class="lg:col-span-7 pop-in" id="screen-detail">
+                        <span id="detail-badge" class="inline-block px-3.5 py-1 rounded-full bg-turq/20 text-turq text-xs font-bold mb-3">
+                            Pantalla 1 de 9
+                        </span>
+                        <h3 id="detail-title" class="text-2xl sm:text-3xl font-extrabold mb-3"></h3>
+                        <p id="detail-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6"></p>
+
+                        <div class="rounded-[22px] bg-white/5 border border-white/10 p-5 mb-6">
+                            <p class="text-xs font-bold uppercase tracking-wider text-aqua mb-3">Funciones principales</p>
+                            <ul id="detail-list" class="space-y-2 text-sm text-slate-200"></ul>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-4">
+                            <button id="btn-prev" class="px-5 py-2.5 rounded-[20px] bg-white/10 hover:bg-white/15 text-sm font-semibold transition-colors">
+                                ← Anterior
+                            </button>
+                            <button id="btn-next" class="px-5 py-2.5 rounded-[20px] bg-gradient-to-r from-turq to-aqua text-white text-sm font-bold transition-opacity hover:opacity-95">
+                                Siguiente →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ENTORNO DE PRUEBAS (GOOGLE PIXEL 7 EN ANDROID STUDIO EMULATOR) -->
+    <section id="pruebas" class="py-20 bg-mist border-y border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[28px] bg-white border border-slate-200 p-7 sm:p-10 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-iceCard text-deepNavy font-bold text-xs uppercase tracking-wider mb-3">
+                            Entorno de pruebas
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-deepNavy mb-3">
+                            Pruebas en Android Studio Emulator · Google Pixel 7
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                            Para validar cada módulo antes de la entrega, probamos <strong>Ruta360</strong> en el emulador oficial de Android Studio configurado con el perfil <strong>Google Pixel 7</strong>. Esto nos permite revisar el comportamiento de las pantallas, formularios, guardado en base de datos local y simulación de rutas de forma repetible y ordenada.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-turq"></span>
+                                Revisión de navegación entre las 9 pantallas, botones y formularios.
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-aqua"></span>
+                                Comprobación de escritura, consulta y actualización en base de datos local.
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-turq"></span>
+                                Ajuste visual y detección temprana de errores en un entorno controlado.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Ficha técnica del emulador -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-[24px] bg-deepNavy text-white p-6 space-y-4">
+                            <p class="text-xs font-bold uppercase tracking-wider text-turq">Perfil de prueba configurado</p>
+                            <h3 class="text-xl font-extrabold">Google Pixel 7 (Virtual)</h3>
+                            <div class="divide-y divide-white/10 text-sm">
+                                <div class="py-2.5 flex justify-between">
+                                    <span class="text-slate-300">Herramienta</span>
+                                    <span class="font-semibold">Android Studio Emulator</span>
+                                </div>
+                                <div class="py-2.5 flex justify-between">
+                                    <span class="text-slate-300">Pantalla</span>
+                                    <span class="font-semibold text-turq">6.3 pulgadas</span>
+                                </div>
+                                <div class="py-2.5 flex justify-between">
+                                    <span class="text-slate-300">Resolución</span>
+                                    <span class="font-semibold text-aqua">1080 × 2400 px</span>
+                                </div>
+                                <div class="py-2.5 flex justify-between">
+                                    <span class="text-slate-300">Almacenamiento</span>
+                                    <span class="font-semibold">Base de datos local</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. COTIZACIÓN Y ALCANCES EN MXN -->
+    <section id="cotizacion" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-iceCard text-deepNavy font-bold text-xs uppercase tracking-wider mb-3">
+                    Cotización de referencia (MXN)
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-deepNavy mb-3">
+                    Presupuesto claro y pagos por etapas
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Estimación en pesos mexicanos para la primera versión funcional de Ruta360, incluyendo desarrollo, capacitación al personal y reserva del 10%.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                <!-- Tarjeta principal del total -->
+                <div class="lg:col-span-5 rounded-[28px] bg-deepNavy text-white p-7 shadow-xl">
+                    <p class="text-xs font-bold uppercase tracking-wider text-turq mb-1">Presupuesto total de referencia</p>
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span class="font-display text-4xl sm:text-5xl font-extrabold">$132,000</span>
+                        <span class="text-slate-300 font-semibold">MXN</span>
+                    </div>
+
+                    <div class="space-y-3.5 text-sm border-t border-white/10 pt-5">
+                        <div class="flex justify-between">
+                            <span class="text-slate-300">Desarrollo e implementación</span>
+                            <span class="font-bold">$107,000 MXN</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-300">Consultoría y capacitación</span>
+                            <span class="font-bold">$13,000 MXN</span>
+                        </div>
+                        <div class="flex justify-between text-aqua">
+                            <span>Reserva presupuestaria (10%)</span>
+                            <span class="font-bold">$12,000 MXN</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 rounded-[20px] bg-white/10 p-4 text-xs text-slate-200 leading-relaxed">
+                        <strong class="text-white">Soporte mensual opcional:</strong> Entre <strong class="text-turq">$2,000 y $5,000 MXN al mes</strong> para mantenimiento básico, ajustes menores y acompañamiento técnico.
+                    </div>
+                </div>
+
+                <!-- Esquema de pagos por etapas -->
+                <div class="lg:col-span-7 rounded-[28px] bg-mist border border-slate-200 p-6 sm:p-8">
+                    <h3 class="text-xl font-bold text-deepNavy mb-2">Esquema de pagos por etapas</h3>
+                    <p class="text-sm text-slate-600 mb-5">
+                        El pago se organiza por avances verificables para mayor tranquilidad del cliente:
+                    </p>
+
+                    <div class="space-y-3.5">
+                        <div class="rounded-[20px] bg-white border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-turq">ETAPA 1 · 20%</span>
+                                <p class="font-bold text-deepNavy text-sm sm:text-base">Anticipo para análisis y diseño</p>
+                            </div>
+                            <span class="font-display font-extrabold text-deepNavy text-base sm:text-lg">$26,400 MXN</span>
+                        </div>
+
+                        <div class="rounded-[20px] bg-white border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-turq">ETAPA 2 · 30%</span>
+                                <p class="font-bold text-deepNavy text-sm sm:text-base">Estructura base y pantallas iniciales</p>
+                            </div>
+                            <span class="font-display font-extrabold text-deepNavy text-base sm:text-lg">$39,600 MXN</span>
+                        </div>
+
+                        <div class="rounded-[20px] bg-white border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-aqua">ETAPA 3 · 30%</span>
+                                <p class="font-bold text-deepNavy text-sm sm:text-base">Módulos operativos, base local y simulación GPS</p>
+                            </div>
+                            <span class="font-display font-extrabold text-deepNavy text-base sm:text-lg">$39,600 MXN</span>
+                        </div>
+
+                        <div class="rounded-[20px] bg-white border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-aqua">ETAPA 4 · 20%</span>
+                                <p class="font-bold text-deepNavy text-sm sm:text-base">Pruebas finales, capacitación y entrega</p>
+                            </div>
+                            <span class="font-display font-extrabold text-deepNavy text-base sm:text-lg">$26,400 MXN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FORMULARIO DE CONTACTO -->
+    <section id="contacto" class="py-20 bg-mist border-t border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[28px] bg-deepNavy text-white p-7 sm:p-11 shadow-xl">
+                <div class="mb-8">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-turq font-bold text-xs uppercase tracking-wider mb-3">
+                        Contacto directo
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mb-2">
+                        Platiquemos sobre tu empresa
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Déjanos tus datos y te respondemos para revisar cómo aplicar Ruta360 en tu operación diaria.
+                    </p>
+                </div>
+
+                <form id="empresa-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="c-nombre" class="block text-xs font-semibold text-slate-300 mb-1.5">Tu nombre</label>
+                            <input type="text" id="c-nombre" required placeholder="Ej. Carlos Mendoza" class="w-full px-4 py-3 rounded-[20px] bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-turq">
+                        </div>
+                        <div>
+                            <label for="c-empresa" class="block text-xs font-semibold text-slate-300 mb-1.5">Empresa o negocio</label>
+                            <input type="text" id="c-empresa" required placeholder="Ej. Insumos del Norte" class="w-full px-4 py-3 rounded-[20px] bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-turq">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="c-tipo" class="block text-xs font-semibold text-slate-300 mb-1.5">Tamaño de empresa</label>
+                            <select id="c-tipo" class="w-full px-4 py-3 rounded-[20px] bg-midNavy border border-white/15 text-white text-sm focus:outline-none focus:border-turq">
+                                <option value="Microempresa">Microempresa</option>
+                                <option value="PyME" selected>Pequeña o mediana empresa (PyME)</option>
+                                <option value="Empresa grande">Empresa grande</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="c-correo" class="block text-xs font-semibold text-slate-300 mb-1.5">Correo electrónico</label>
+                            <input type="email" id="c-correo" required placeholder="contacto@empresa.com" class="w-full px-4 py-3 rounded-[20px] bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-turq">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="c-mensaje" class="block text-xs font-semibold text-slate-300 mb-1.5">¿Qué necesitas organizar?</label>
+                        <textarea id="c-mensaje" rows="4" required placeholder="Cuéntanos sobre tus entregas, repartidores, tareas o dudas sobre la cotización..." class="w-full px-4 py-3 rounded-[20px] bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-turq resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-[22px] bg-gradient-to-r from-turq to-aqua text-white font-bold text-sm sm:text-base shadow-lg shadow-turq/20 hover:opacity-95 transition-opacity">
+                        Enviar mensaje
+                    </button>
+                </form>
+
+                <!-- Confirmación en pantalla -->
+                <div id="empresa-confirm" class="hidden rounded-[22px] bg-white/10 border border-aqua/40 p-6 text-center pop-in">
+                    <p class="text-lg font-bold text-aqua mb-1">¡Listo, recibimos tu mensaje!</p>
+                    <p id="empresa-confirm-msg" class="text-sm text-slate-200"></p>
+                    <button id="empresa-again" class="mt-4 px-5 py-2 rounded-[18px] bg-white/15 hover:bg-white/25 text-xs font-semibold text-white transition-colors">
+                        Enviar otro mensaje
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-deepNavy text-slate-300 border-t border-white/10 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-display font-extrabold text-white text-lg">Ruta<span class="text-turq">360</span></p>
+                <p class="text-xs text-slate-400">“Ruta360: conecta tu trabajo, sigue tu ruta.”</p>
+            </div>
+            <p class="text-xs text-slate-400">
+                Desarrollo en Android Studio · Base de datos local · Simulación de mapa y rutas GPS
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Menú móvil
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const icoMenu = document.getElementById('ico-menu');
+            const icoClose = document.getElementById('ico-close');
+            const mobLinks = document.querySelectorAll('.mob-link');
+
+            function toggleMobileNav() {
+                const opening = mobileNav.classList.contains('hidden');
+                mobileNav.classList.toggle('hidden', !opening);
+                icoMenu.classList.toggle('hidden', opening);
+                icoClose.classList.toggle('hidden', !opening);
+            }
+
+            menuToggle.addEventListener('click', toggleMobileNav);
+            mobLinks.forEach(a => a.addEventListener('click', () => {
+                if (!mobileNav.classList.contains('hidden')) toggleMobileNav();
+            }));
+
+            // Las 9 pantallas exactas de Ruta360
+            const screens = [
+                {
+                    num: 1,
+                    short: '1. Bienvenida',
+                    title: '1. Pantalla de bienvenida',
+                    desc: 'Recibe al usuario al abrir Ruta360 con el logotipo, el eslogan y el acceso directo para iniciar sesión o crear una cuenta en el equipo.',
+                    points: [
+                        'Presenta el logotipo y el eslogan de Ruta360.',
+                        'Permite comenzar o ingresar a una cuenta existente.',
+                        'Abre al instante desde el almacenamiento local.'
+                    ],
+                    ui: `
+                        <div class="flex-1 bg-deepNavy text-white p-5 flex flex-col justify-between text-center">
+                            <div class="mt-6">
+                                <div class="w-14 h-14 rounded-[18px] bg-gradient-to-br from-turq to-aqua mx-auto mb-3 flex items-center justify-center font-display font-extrabold text-xl">R</div>
+                                <p class="font-display font-extrabold text-xl">Ruta<span class="text-turq">360</span></p>
+                                <p class="text-[11px] text-aqua mt-1 italic">“Conecta tu trabajo, sigue tu ruta.”</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="py-2.5 rounded-[16px] bg-gradient-to-r from-turq to-aqua text-xs font-bold">Comenzar</div>
+                                <div class="py-2 rounded-[16px] bg-white/10 text-xs font-medium">Iniciar sesión</div>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    num: 2,
+                    short: '2. Sesión',
+                    title: '2. Pantalla de inicio de sesión',
+                    desc: 'Permite entrar con correo y contraseña registrados localmente, con opción para recuperar contraseña o registrar un usuario nuevo.',
+                    points: [
+                        'Acceso mediante correo electrónico y contraseña.',
+                        'Opción para recuperar contraseña o crear cuenta nueva.',
+                        'Valida contra la base de datos local del dispositivo.'
+                    ],
+                    ui: `
+                        <div class="flex-1 p-5 flex flex-col justify-center bg-mist">
+                            <p class="font-display font-extrabold text-base text-deepNavy mb-1">Iniciar sesión</p>
+                            <p class="text-[11px] text-slate-500 mb-4">Ingresa con tus datos locales</p>
+                            <div class="space-y-2.5 text-left">
+                                <div class="px-3 py-2 rounded-[14px] bg-white border border-slate-200 text-xs text-slate-400">correo@empresa.com</div>
+                                <div class="px-3 py-2 rounded-[14px] bg-white border border-slate-200 text-xs text-slate-400">••••••••</div>
+                                <div class="flex justify-between text-[10px] font-semibold text-turq px-1">
+                                    <span>Crear cuenta</span>
+                                    <span>Recuperar clave</span>
+                                </div>
+                                <div class="py-2.5 rounded-[16px] bg-deepNavy text-white text-center text-xs font-bold mt-1">Entrar</div>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    num: 3,
+                    short: '3. Principal',
+                    title: '3. Pantalla principal',
+                    desc: 'Resume las tareas, entregas y pendientes del día, junto con una vista de mapa simulado con la ubicación y la próxima actividad programada.',
+                    points: [
+                        'Resumen general de tareas, entregas y pendientes.',
+                        'Mapa simulado con ubicación y próxima actividad.',
+                        'Lectura rápida para comenzar la jornada.'
+                    ],
+                    ui: `
+                        <div class="flex-1 flex flex-col bg-mist">
+                            <div class="bg-deepNavy text-white p-3.5">
+                                <p class="text-[10px] text-slate-300">Resumen del día</p>
+                                <p class="text-xs font-bold">Tareas · Entregas · Pendientes</p>
+                                <div class="grid grid-cols-3 gap-1.5 mt-2.5 text-center">
+                                    <div class="bg-white/10 rounded-[12px] py-1.5"><p class="text-xs font-bold">8</p><p class="text-[9px] text-slate-300">Tareas</p></div>
+                                    <div class="bg-white/10 rounded-[12px] py-1.5"><p class="text-xs font-bold text-turq">5</p><p class="text-[9px] text-slate-300">Entregas</p></div>
+                                    <div class="bg-white/10 rounded-[12px] py-1.5"><p class="text-xs font-bold text-aqua">3</p><p class="text-[9px] text-slate-300">Pendientes</p></div>
+                                </div>
+                            </div>
+                            <div class="p-3.5 space-y-2.5">
+                                <div class="h-24 rounded-[16px] bg-iceCard border border-turq/20 p-2.5 flex flex-col justify-between">
+                                    <span class="text-[10px] font-bold text-deepNavy">Mapa simulado · Próxima actividad</span>
+                                    <span class="text-[10px] text-slate-600">Entrega #302 · Av. Principal</span>
+                                </div>
+                                <div class="rounded-[16px] bg-white p-2.5 border border-slate-200 text-[11px] font-semibold text-deepNavy">
+                                    Siguiente: Revisar paquete en almacén
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    num: 4,
+                    short: '4. Tareas',
+                    title: '4. Pantalla de mis tareas',
+                    desc: 'Organiza las actividades asignadas en pendientes, en proceso y completadas para saber qué sigue y qué ya quedó listo.',
+                    points: [
+                        'Clasificación en pendientes, en proceso y completadas.',
+                        'Consulta y organización clara de actividades asignadas.',
+                        'Actualización directa de avance.'
+                    ],
+                    ui: `
+                        <div class="flex-1 p-4 bg-mist space-y-2.5">
+                            <p class="font-display font-extrabold text-sm text-deepNavy">Mis tareas</p>
+                            <div class="flex gap-1 text-[9px] font-bold">
+                                <span class="px-2 py-1 rounded-full bg-deepNavy text-white">Pendientes</span>
+                                <span class="px-2 py-1 rounded-full bg-turq/20 text-deepNavy">En proceso</span>
+                                <span class="px-2 py-1 rounded-full bg-aqua/20 text-deepNavy">Completadas</span>
+                            </div>
+                            <div class="rounded-[16px] bg-white p-2.5 border border-slate-200">
+                                <p class="text-[11px] font-bold text-deepNavy">Surtimiento de pedido #88</p>
+                                <p class="text-[10px] text-amber-600 font-semibold">Pendiente</p>
+                            </div>
+                            <div class="rounded-[16px] bg-white p-2.5 border border-slate-200">
+                                <p class="text-[11px] font-bold text-deepNavy">Traslado a sucursal sur</p>
+                                <p class="text-[10px] text-turq font-semibold">En proceso</p>
+                            </div>
+                            <div class="rounded-[16px] bg-white p-2.5 border border-slate-200">
+                                <p class="text-[11px] font-bold text-deepNavy">Carga matutina</p>
+                                <p class="text-[10px] text-aqua font-semibold">Completada</p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    num: 5,
+                    short: '5. Mi ruta',
+                    title: '5. Pantalla de mi ruta',
+                    desc: 'Muestra una simulación de mapa con el recorrido a seguir, ubicación, destino y hora estimada de llegada para cada parada.',
+                    points: [
+                        'Simulación de mapa con recorrido y paradas.',
+                        'Consulta de ubicación, destino y hora estimada de llegada.',
+                        'Funciona sin depender de servicios de mapas de paga.'
+                    ],
+                    ui: `
+                        <div class="flex-1 flex flex-col bg-mist">
+                            <div class="bg-deepNavy text-white px-3.5 py-2.5 flex justify-between items-center">
+                                <span class="text-xs font-bold">Mi ruta (Simulación GPS)</span>
+                                <span class="text-[9px] px-2 py-0.5 rounded-full bg-aqua text-white font-bold">Simulada</span>
+                            </div>
+                            <div class="relative flex-1 bg-iceCard min-h-[190px]">
+                                <svg viewBox="0 0 240 180" class="w-full h-full">
+                                    <path d="M0 40 H240 M0 95 H240 M0 145 H240 M45 0 V180 M120 0 V180 M190 0 V180" stroke="#D2ECF4" stroke-width="5" fill="none"/>
+                                    <path d="M45 145 L120 145 L120 95 L190 95 L190 40" stroke="#06B6D4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="sim-path"/>
+                                    <circle cx="45" cy="145" r="5.5" fill="#091A30"/>
+                                    <circle cx="120" cy="95" r="9" fill="#14B8A6" class="soft-ping"/>
+                                    <circle cx="120" cy="95" r="5" fill="#14B8A6" stroke="#fff" stroke-width="1.5"/>
+                                    <circle cx="190" cy="40" r="6.5" fill="#091A30" stroke="#06B6D4" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="p-3 bg-white border-t border-slate-200 text-[10px]">
+                                <p class="font-bold text-deepNavy">Destino: Bodega Centro</p>
+                                <p class="text-slate-500">Ubicación simulada · Hora est. llegada: 10:45 AM</p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    num: 6,
+                    short: '6. Evidencia',
+                    title: '6. Pantalla de registro de evidencia',
+                    desc: 'Permite guardar fotografías como comprobante de entregas o tareas realizadas, junto con observaciones para respaldar cada cierre.',
+                    points: [
+                        'Registro de fotografías como comprobante.',
+                        'Apartado para escribir observaciones.',
+                        'Guardado local vinculado a la entrega o tarea.'
+                    ],
+                    ui: `
+                        <div class="flex-1 p-4 bg-mist space-y-3">
+                            <p class="font-display font-extrabold text-sm text-deepNavy">Registro de evidencia</p>
+                            <div class="h-24 rounded-[18px] border-2 border-dashed border-turq/50 bg-white flex flex-col items-center justify-center text-turq">
+                                <span class="text-xs font-bold">+ Agregar fotografía</span>
+                                <span class="text-[10px] text-slate-400">Comprobante de entrega</span>
+                            </div>
+                            <div class="rounded-[16px] bg-white border border-slate-200 p-2.5 text-[10px] text-slate-500 h-16">
+                                Observaciones: Entrega recibida completa y conforme.
+                            </div>
+                            <div class="py-2.5 rounded-[16px] bg-aqua text-white text-center text-xs font-bold">Guardar evidencia</div>
+                        </div>
+                    `
+                },
+                {
+                    num: 7,
+                    short: '7. Contactos',
+                    title: '7. Pantalla de contactos',
+                    desc: 'Facilita administrar clientes y proveedores en un directorio práctico con buscador y opciones para consultar o agregar contactos.',
+                    points: [
+                        'Administración de clientes y proveedores.',
+                        'Buscador para ubicar contactos rápido.',
+                        'Opciones para consultar o agregar nuevos registros.'
+                    ],
+                    ui: `
+                        <div class="flex-1 p-4 bg-mist space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <p class="font-display font-extrabold text-sm text-deepNavy">Contactos</p>
+                                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-turq text-white">+ Nuevo</span>
+                            </div>
+                            <div class="px-3 py-2 rounded-[14px] bg-white border border-slate-200 text-[10px] text-slate-400">Buscar cliente o proveedor...</div>
+                            <div class="rounded-[16px] bg-white p-2.5 border border-slate-200">
+                                <p class="text-xs font-bold text-deepNavy">Distribuidora San José</p>
+                                <p class="text-[10px] text-slate-500">Proveedor</p>
+                            </div>
+                            <div class="rounded-[16px] bg-white p-2.5 border border-slate-200">
+                                <p class="text-xs font-bold text-deepNavy">Mercado Las Flores</p>
+                                <p class="text-[10px] text-slate-500">Cliente</p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    num: 8,
+                    short: '8. Reportes',
+                    title: '8. Pantalla de reportes',
+                    desc: 'Muestra datos del desempeño y actividades realizadas: tareas completadas, entregas y porcentaje de cumplimiento, con opción para exportar.',
+                    points: [
+                        'Tareas completadas, entregas y porcentaje de cumplimiento.',
+                        'Resumen claro de actividades realizadas.',
+                        'Opción para exportar los reportes.'
+                    ],
+                    ui: `
+                        <div class="flex-1 p-4 bg-mist space-y-3">
+                            <p class="font-display font-extrabold text-sm text-deepNavy">Reportes</p>
+                            <div class="rounded-[18px] bg-deepNavy text-white p-3.5">
+                                <p class="text-[10px] text-slate-300">Cumplimiento general</p>
+                                <p class="font-display text-2xl font-extrabold text-aqua">88%</p>
+                                <p class="text-[10px] text-slate-300 mt-1">22 entregas · 25 tareas completadas</p>
+                            </div>
+                            <div class="py-2.5 rounded-[16px] bg-white border border-turq text-deepNavy text-center text-xs font-bold">
+                                Exportar reporte
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    num: 9,
+                    short: '9. Mi perfil',
+                    title: '9. Pantalla de mi perfil',
+                    desc: 'Reúne la información personal del usuario y los ajustes de cuenta: datos personales, usuarios, permisos, seguridad y cierre de sesión.',
+                    points: [
+                        'Datos personales del usuario.',
+                        'Gestión de usuarios, permisos y seguridad.',
+                        'Opción para cerrar sesión.'
+                    ],
+                    ui: `
+                        <div class="flex-1 p-4 bg-mist flex flex-col justify-between">
+                            <div class="text-center pt-2">
+                                <div class="w-12 h-12 rounded-full bg-deepNavy text-turq font-display font-extrabold mx-auto flex items-center justify-center mb-2">U</div>
+                                <p class="text-xs font-bold text-deepNavy">Perfil de usuario</p>
+                                <p class="text-[10px] text-slate-500">Cuenta y permisos locales</p>
+                            </div>
+                            <div class="space-y-1.5 text-[10px] font-semibold">
+                                <div class="bg-white px-3 py-2 rounded-[14px] border border-slate-200">Datos personales</div>
+                                <div class="bg-white px-3 py-2 rounded-[14px] border border-slate-200">Usuarios, permisos y seguridad</div>
+                                <div class="bg-rose-50 text-rose-600 px-3 py-2 rounded-[14px] border border-rose-200 text-center">Cerrar sesión</div>
+                            </div>
+                        </div>
+                    `
+                }
+            ];
+
+            let activeIdx = 0;
+            const tabsEl = document.getElementById('screen-tabs');
+            const stageEl = document.getElementById('phone-stage');
+            const tagEl = document.getElementById('preview-tag');
+            const badgeEl = document.getElementById('detail-badge');
+            const titleEl = document.getElementById('detail-title');
+            const descEl = document.getElementById('detail-desc');
+            const listEl = document.getElementById('detail-list');
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+
+            function renderScreens() {
+                const current = screens[activeIdx];
+
+                tabsEl.innerHTML = '';
+                screens.forEach((s, i) => {
+                    const active = i === activeIdx;
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = `px-2.5 py-2.5 rounded-[18px] text-xs font-bold transition-all border text-center ${
+                        active
+                            ? 'bg-deepNavy text-white border-deepNavy shadow-sm'
+                            : 'bg-mist text-deepNavy border-slate-200 hover:border-turq'
+                    }`;
+                    b.textContent = s.short;
+                    b.addEventListener('click', () => {
+                        activeIdx = i;
+                        renderScreens();
+                    });
+                    tabsEl.appendChild(b);
+                });
+
+                tagEl.textContent = `Pantalla ${current.num}/9`;
+                badgeEl.textContent = `Pantalla ${current.num} de 9`;
+                titleEl.textContent = current.title;
+                descEl.textContent = current.desc;
+
+                stageEl.classList.remove('pop-in');
+                void stageEl.offsetWidth;
+                stageEl.classList.add('pop-in');
+                stageEl.innerHTML = current.ui;
+
+                listEl.innerHTML = current.points.map(pt => `
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-turq mt-2 shrink-0"></span>
+                        <span>${pt}</span>
+                    </li>
+                `).join('');
+            }
+
+            btnPrev.addEventListener('click', () => {
+                activeIdx = (activeIdx - 1 + screens.length) % screens.length;
+                renderScreens();
+            });
+
+            btnNext.addEventListener('click', () => {
+                activeIdx = (activeIdx + 1) % screens.length;
+                renderScreens();
+            });
+
+            renderScreens();
+
+            // Formulario de contacto
+            const form = document.getElementById('empresa-form');
+            const confirmBox = document.getElementById('empresa-confirm');
+            const confirmMsg = document.getElementById('empresa-confirm-msg');
+            const againBtn = document.getElementById('empresa-again');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nombre = document.getElementById('c-nombre').value.trim();
+                const empresa = document.getElementById('c-empresa').value.trim();
+                const tipo = document.getElementById('c-tipo').value;
+
+                confirmMsg.textContent = `Gracias, ${nombre}. Registramos tu consulta para ${empresa} (${tipo}). Te contactaremos pronto.`;
+                form.classList.add('hidden');
+                confirmBox.classList.remove('hidden');
+            });
+
+            againBtn.addEventListener('click', () => {
+                form.reset();
+                confirmBox.classList.add('hidden');
+                form.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

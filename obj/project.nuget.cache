@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "I8MDcmJERSM=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\JUAN\\Downloads\\SeguridadComunidadApp\\SeguridadComunidadApp.vbproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\JUAN\\.nuget\\packages\\system.data.oledb\\9.0.0\\system.data.oledb.9.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
